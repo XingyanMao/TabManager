@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>标签管理器</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- 顶部控制区 -->
+  <div id="controls">
+    <select id="bulkActions">
+      <option value="" selected hidden>批量操作</option>
+      <option value="closeAll">关闭全部</option>
+      <option value="keepRecent">保留最近</option>
+      <option value="closeOthers">关闭其他</option>
+      <option value="closeDuplicates">关闭重复</option>
+      <option value="closeInactive">关闭不活跃</option>
+      <option value="closeByDomain">关闭当前域名标签</option>
+      <option value="keepOnlyDomain">只保留当前域名标签</option>
+      <option value="closeByKeyword">关闭指定关键词标签</option>
+      <option value="closeUnpinned">关闭未固定标签</option>
+      <option value="closeOtherWindows">关闭其他窗口标签</option>
+    </select>
+    <select id="sortTabs">
+      <option value="" selected hidden>按规则排序</option>
+      <option value="lastUsed">最近使用</option>
+      <option value="domain">按域名</option>
+      <option value="title">按标题</option>
+    </select>
+    <button id="openOptions">⚙️</button>
+  </div>
+
+  <!-- 分类标签栏 -->
+  <div id="tabBar"></div>
+
+  <!-- 标签列表 -->
+  <div id="tabList"></div>
+
+  <!-- 会话管理 -->
+  <div id="sessionControls">
+    <h3>会话管理</h3>
+    <button id="saveSession">保存当前会话</button>
+    <div id="sessionList"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

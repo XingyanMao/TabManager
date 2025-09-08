@@ -1,0 +1,35 @@
+{
+  "extName": {
+    "message": "Tab Manager"
+  },
+  "extDescription": {
+    "message": "A simple tab manager to replace the native tab bar"
+  },
+  "bulk_select": {
+    "message": "Bulk Actions"
+  },
+  "bulk_close_all": {
+    "message": "Close All Tabs"
+  },
+  "bulk_keep_recent": {
+    "message": "Keep Recent N"
+  },
+  "bulk_close_others": {
+    "message": "Close Other Tabs"
+  },
+  "bulk_close_duplicates": {
+    "message": "Close Duplicate Tabs"
+  },
+  "bulk_close_inactive": {
+    "message": "Close Inactive Tabs"
+  },
+  "options_title": {
+    "message": "Extension Settings"
+  },
+  "options_save": {
+    "message": "Save Settings"
+  },
+  "options_reset": {
+    "message": "Reset to Default"
+  }
+}

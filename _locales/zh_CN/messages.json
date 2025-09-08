@@ -1,0 +1,35 @@
+{
+  "extName": {
+    "message": "标签管理器"
+  },
+  "extDescription": {
+    "message": "一个替代原生标签栏的简洁标签管理插件"
+  },
+  "bulk_select": {
+    "message": "批量操作"
+  },
+  "bulk_close_all": {
+    "message": "关闭全部标签"
+  },
+  "bulk_keep_recent": {
+    "message": "保留最近 N 个"
+  },
+  "bulk_close_others": {
+    "message": "关闭其他标签"
+  },
+  "bulk_close_duplicates": {
+    "message": "关闭重复标签"
+  },
+  "bulk_close_inactive": {
+    "message": "关闭不活跃标签"
+  },
+  "options_title": {
+    "message": "插件设置"
+  },
+  "options_save": {
+    "message": "保存设置"
+  },
+  "options_reset": {
+    "message": "恢复默认"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "标签管理器",
+  "version": "1.0",
+  "description": "用弹窗管理和操作标签页。",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "sidepanel.html",
+    "default_title": "标签管理器"
+  },
+  "commands": {
+  "open-popup": {
+    "suggested_key": {
+      "default": "Ctrl+Q"
+    },
+    "description": "打开标签管理器弹窗"
+  }
+},
+  "default_locale": "en"
+}

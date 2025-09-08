@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>插件设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <h1>插件设置</h1>
+
+  <!-- 分类设置 -->
+  <section>
+    <h2>分类设置</h2>
+    <div id="categoryList"></div>
+    <button id="addCategory">添加分类</button>
+
+    <h3>分类优先级</h3>
+    <p class="muted">拖动以下条目调整优先级，兜底分类固定在最后。</p>
+    <ul id="priorityList" style="list-style:none; padding:0;">
+      <li draggable="true" data-type="domain">域名规则</li>
+      <li draggable="true" data-type="path">路径规则</li>
+      <li draggable="true" data-type="title">标题关键词</li>
+      <li draggable="true" data-type="regex">正则表达式</li>
+      <li data-type="other" class="muted">兜底分类 (固定最后)</li>
+    </ul>
+  </section>
+
+  <!-- 配置管理 -->
+  <section>
+    <h2>配置管理</h2>
+    <button id="exportConfig">导出配置与会话</button>
+    <input type="file" id="importConfig" accept="application/json" style="display:none;" />
+    <button id="importConfigBtn">导入配置与会话</button>
+  </section>
+
+  <!-- 基础设置 -->
+  <section>
+    <h2>基础设置</h2>
+
+    <div class="form-row">
+      <label for="duplicateMode">重复关闭模式：</label>
+      <div class="field">
+        <select id="duplicateMode">
+          <option value="url">按完整 URL</option>
+          <option value="ignoreParams">忽略参数</option>
+          <option value="domain">按域名</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="whitelistDomains">白名单域名：</label>
+      <div class="field">
+        <textarea id="whitelistDomains" placeholder="例如: mail.google.com&#10;github.com"></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="keepRecentCount">保留最近标签数量：</label>
+      <div class="field">
+        <input type="number" id="keepRecentCount" min="1" max="50" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="inactiveThreshold">不活跃标签阈值（分钟）：</label>
+      <div class="field">
+        <input type="number" id="inactiveThreshold" min="1" max="240" />
+      </div>
+    </div>
+
+    <div class="form-row checkbox">
+      <label><input type="checkbox" id="confirmDangerousOps" /> 危险操作需确认</label>
+    </div>
+    <div class="form-row checkbox">
+      <label><input type="checkbox" id="enableUndo" /> 启用撤销功能</label>
+    </div>
+    <div class="form-row checkbox">
+      <label><input type="checkbox" id="keepPinned" /> 保留固定标签 (pinned)</label>
+    </div>
+    <div class="form-row checkbox">
+      <label><input type="checkbox" id="keepAudible" /> 保留正在播放媒体的标签</label>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <button id="save">保存设置</button>
+        <button id="reset">恢复默认</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 状态提示 -->
+  <div id="statusMsg"></div>
+
+  <!-- 功能清单 -->
+  <section>
+    <h2>功能清单</h2>
+    <ul>
+      <li>✅ 标签分类</li>
+      <li>✅ 批量操作</li>
+      <li>✅ 标签保护</li>
+      <li>✅ 撤销功能</li>
+      <li>✅ 会话管理</li>
+      <li>🔒 宏步骤组合</li>
+      <li>🔒 快捷键</li>
+      <li>🔒 自动化规则</li>
+      <li>🔒 基于习惯的清理方案</li>
+    </ul>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>
