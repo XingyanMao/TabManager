@@ -5,23 +5,31 @@
   "description": "用弹窗管理和操作标签页。",
   "permissions": [
     "tabs",
-    "storage"
+    "storage",
+    "sidePanel",
+    "tabGroups",
+    "history",
+    "sessions",
+    "favicon"
   ],
   "options_page": "options.html",
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module" 
   },
   "action": {
-    "default_popup": "sidepanel.html",
     "default_title": "标签管理器"
   },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
   "commands": {
-  "open-popup": {
-    "suggested_key": {
-      "default": "Ctrl+Q"
-    },
-    "description": "打开标签管理器弹窗"
-  }
-},
+    "open-popup": {
+      "suggested_key": {
+        "default": "Ctrl+Q"
+      },
+      "description": "打开标签管理器侧边栏"
+    }
+  },
   "default_locale": "en"
 }

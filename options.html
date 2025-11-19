@@ -2,112 +2,142 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>插件设置</title>
+  <title>插件设置 (Art Edition - v2)</title>
   <link rel="stylesheet" href="options.css" />
 </head>
 <body>
   <h1>插件设置</h1>
 
-  <!-- 分类设置 -->
-  <section>
-    <h2>分类设置</h2>
-    <div id="categoryList"></div>
-    <button id="addCategory">添加分类</button>
+  <div class="options-grid-container">
+    <main class="options-main">
+      <section>
+        <h2>分类设置</h2>
+        <div id="categoryList"></div>
+        <button id="addCategory">添加分类</button>
+      </section>
 
-    <h3>分类优先级</h3>
-    <p class="muted">拖动以下条目调整优先级，兜底分类固定在最后。</p>
-    <ul id="priorityList" style="list-style:none; padding:0;">
-      <li draggable="true" data-type="domain">域名规则</li>
-      <li draggable="true" data-type="path">路径规则</li>
-      <li draggable="true" data-type="title">标题关键词</li>
-      <li draggable="true" data-type="regex">正则表达式</li>
-      <li data-type="other" class="muted">兜底分类 (固定最后)</li>
-    </ul>
-  </section>
+      <section>
+        <h2>基础设置</h2>
 
-  <!-- 配置管理 -->
-  <section>
-    <h2>配置管理</h2>
-    <button id="exportConfig">导出配置与会话</button>
-    <input type="file" id="importConfig" accept="application/json" style="display:none;" />
-    <button id="importConfigBtn">导入配置与会话</button>
-  </section>
+        <div class="form-row">
+          <label for="duplicateMode">重复关闭模式：</label>
+          <div class="field">
+            <select id="duplicateMode">
+              <option value="url">按完整 URL</option>
+              <option value="ignoreParams">忽略参数</option>
+              <option value="domain">按域名</option>
+            </select>
+          </div>
+        </div>
 
-  <!-- 基础设置 -->
-  <section>
-    <h2>基础设置</h2>
+        <div class="form-row">
+          <label for="whitelistDomains">白名单域名：</label>
+          <div class="field">
+            <textarea id="whitelistDomains" placeholder="例如: mail.google.com&#10;github.com"></textarea>
+          </div>
+        </div>
 
-    <div class="form-row">
-      <label for="duplicateMode">重复关闭模式：</label>
-      <div class="field">
-        <select id="duplicateMode">
-          <option value="url">按完整 URL</option>
-          <option value="ignoreParams">忽略参数</option>
-          <option value="domain">按域名</option>
-        </select>
-      </div>
-    </div>
+        <div class="form-row">
+          <label for="inactiveThreshold">不活跃标签阈值（分钟）：</label>
+          <div class="field">
+            <input type="number" id="inactiveThreshold" min="1" max="240" />
+          </div>
+        </div>
 
-    <div class="form-row">
-      <label for="whitelistDomains">白名单域名：</label>
-      <div class="field">
-        <textarea id="whitelistDomains" placeholder="例如: mail.google.com&#10;github.com"></textarea>
-      </div>
-    </div>
+        <div class="form-row checkbox">
+          <label for="confirmDangerousOps">危险操作需确认</label>
+          <div class="field">
+            <input type="checkbox" id="confirmDangerousOps" class="toggle-switch" />
+            <label for="confirmDangerousOps" class="toggle-label"></label>
+          </div>
+        </div>
+        <div class="form-row checkbox">
+          <label for="enableUndo">允许撤回</label>
+          <div class="field">
+            <input type="checkbox" id="enableUndo" class="toggle-switch" />
+            <label for="enableUndo" class="toggle-label"></label>
+          </div>
+        </div>
+        <div class="form-row checkbox">
+          <label for="enableFocusMode">启用专注模式</label>
+          <div class="field">
+            <input type="checkbox" id="enableFocusMode" class="toggle-switch" />
+            <label for="enableFocusMode" class="toggle-label"></label>
+          </div>
+        </div>
+        <div class="form-row checkbox">
+          <label for="keepPinned">保留固定标签 (pinned)</label>
+          <div class="field">
+            <input type="checkbox" id="keepPinned" class="toggle-switch" />
+            <label for="keepPinned" class="toggle-label"></label>
+          </div>
+        </div>
+        <div class="form-row checkbox">
+          <label for="keepAudible">保留正在播放媒体的标签</label>
+          <div class="field">
+            <input type="checkbox" id="keepAudible" class="toggle-switch" />
+            <label for="keepAudible" class="toggle-label"></label>
+          </div>
+        </div>
+        <div class="form-row checkbox">
+          <label for="enableSuperContextMenu">启用超级右键菜单</label>
+          <div class="field">
+            <input type="checkbox" id="enableSuperContextMenu" class="toggle-switch" />
+            <label for="enableSuperContextMenu" class="toggle-label"></label>
+          </div>
+        </div>
+        <div id="contextMenuSettingsContainer" style="display:none; margin-left: 2em; margin-bottom: 1em; padding-left: 1em; border-left: 2px solid #eee;">
+          <h3 style="margin: 0.5em 0;">自定义菜单项：</h3>
+          <div class="form-row checkbox"><label for="ctx-showReload">显示 "重新加载"</label><div class="field"><input type="checkbox" data-key="showReload" id="ctx-showReload" class="toggle-switch" /><label for="ctx-showReload" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showPin">显示 "固定/取消固定"</label><div class="field"><input type="checkbox" data-key="showPin" id="ctx-showPin" class="toggle-switch" /><label for="ctx-showPin" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showMute">显示 "静音/取消静音"</label><div class="field"><input type="checkbox" data-key="showMute" id="ctx-showMute" class="toggle-switch" /><label for="ctx-showMute" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showCopyTitle">显示 "复制标题"</label><div class="field"><input type="checkbox" data-key="showCopyTitle" id="ctx-showCopyTitle" class="toggle-switch" /><label for="ctx-showCopyTitle" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showCopyUrl">显示 "复制 URL"</label><div class="field"><input type="checkbox" data-key="showCopyUrl" id="ctx-showCopyUrl" class="toggle-switch" /><label for="ctx-showCopyUrl" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showCopyMarkdown">显示 "复制为 Markdown"</label><div class="field"><input type="checkbox" data-key="showCopyMarkdown" id="ctx-showCopyMarkdown" class="toggle-switch" /><label for="ctx-showCopyMarkdown" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showMoveNewWindow">显示 "移动到新窗口"</label><div class="field"><input type="checkbox" data-key="showMoveNewWindow" id="ctx-showMoveNewWindow" class="toggle-switch" /><label for="ctx-showMoveNewWindow" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showMoveNewGroup">显示 "移动到新分组"</label><div class="field"><input type="checkbox" data-key="showMoveNewGroup" id="ctx-showMoveNewGroup" class="toggle-switch" /><label for="ctx-showMoveNewGroup" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showCloseDomain">显示 "关闭所有来自...的标签"</label><div class="field"><input type="checkbox" data-key="showCloseDomain" id="ctx-showCloseDomain" class="toggle-switch" /><label for="ctx-showCloseDomain" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showWhitelist">显示 "添加到白名单"</label><div class="field"><input type="checkbox" data-key="showWhitelist" id="ctx-showWhitelist" class="toggle-switch" /><label for="ctx-showWhitelist" class="toggle-label"></label></div></div>
+          <div class="form-row checkbox"><label for="ctx-showCreateRule">显示 "创建规则..."</label><div class="field"><input type="checkbox" data-key="showCreateRule" id="ctx-showCreateRule" class="toggle-switch" /><label for="ctx-showCreateRule" class="toggle-label"></label></div></div>
+        </div>
+        </section>
+    </main>
 
-    <div class="form-row">
-      <label for="keepRecentCount">保留最近标签数量：</label>
-      <div class="field">
-        <input type="number" id="keepRecentCount" min="1" max="50" />
-      </div>
-    </div>
+    <aside class="options-aside">
+      <section class="sticky-controls">
+        <h3>操作</h3>
+        <div class="form-row">
+          <div class="field">
+            <button id="save">保存设置</button>
+            <button id="reset">恢复默认</button>
+          </div>
+        </div>
+        <div id="statusMsg"></div>
+      </section>
 
-    <div class="form-row">
-      <label for="inactiveThreshold">不活跃标签阈值（分钟）：</label>
-      <div class="field">
-        <input type="number" id="inactiveThreshold" min="1" max="240" />
-      </div>
-    </div>
+      <section>
+        <h2>配置管理</h2>
+        <button id="exportConfig">导出配置与会话</button>
+        <input type="file" id="importConfig" accept="application/json" style="display:none;" />
+        <button id="importConfigBtn">导入配置与会话</button>
+      </section>
 
-    <div class="form-row checkbox">
-      <label><input type="checkbox" id="confirmDangerousOps" /> 危险操作需确认</label>
-    </div>
-    <div class="form-row checkbox">
-      <label><input type="checkbox" id="enableUndo" /> 启用撤销功能</label>
-    </div>
-    <div class="form-row checkbox">
-      <label><input type="checkbox" id="keepPinned" /> 保留固定标签 (pinned)</label>
-    </div>
-    <div class="form-row checkbox">
-      <label><input type="checkbox" id="keepAudible" /> 保留正在播放媒体的标签</label>
-    </div>
-
-    <div class="form-row">
-      <div class="field">
-        <button id="save">保存设置</button>
-        <button id="reset">恢复默认</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 状态提示 -->
-  <div id="statusMsg"></div>
-
-  <!-- 功能清单 -->
-  <section>
-    <h2>功能清单</h2>
-    <ul>
-      <li>✅ 标签分类</li>
-      <li>✅ 批量操作</li>
-      <li>✅ 标签保护</li>
-      <li>✅ 撤销功能</li>
-      <li>✅ 会话管理</li>
-      <li>🔒 宏步骤组合</li>
-      <li>🔒 快捷键</li>
-      <li>🔒 自动化规则</li>
-      <li>🔒 基于习惯的清理方案</li>
-    </ul>
-  </section>
+      <section>
+        <h2>功能清单</h2>
+        <ul>
+          <li data-icon="✅">标签分类</li>
+          <li data-icon="✅">批量操作</li>
+          <li data-icon="✅">标签保护</li>
+          <li data-icon="✅">撤销功能</li>
+          <li data-icon="✅">会话管理</li>
+          <li data-icon="🔒">宏步骤组合</li>
+          <li data-icon="🔒">快捷键</li>
+          <li data-icon="🔒">自动化规则</li>
+          <li data-icon="🔒">基于习惯的清理方案</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
 
   <script src="options.js"></script>
 </body>

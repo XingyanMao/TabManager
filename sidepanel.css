@@ -1,212 +1,498 @@
+/* ==========================================================================
+   🎨 Harmony & Velocity UI - Final Polish (Fixes Included)
+   ========================================================================== */
+
 html, body {
-  width: 350px;   /* 你想要的宽度 */
-  height: 600px;  /* 默认高度 */
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background: #fafafa;
+  margin: 0; padding: 0; 
+  background: #f8f9fa; 
+  height: 100%; 
+  overflow: hidden; 
 }
 
-/* ===== 全局 ===== */
 body {
-  font-family: system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
-  margin: 0;
-  padding: 0;
-  background: #fafafa;
-  color: #333;
+  color: #3c4043;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex; 
+  flex-direction: column; 
+  height: 100%; 
+  overflow: hidden;
 }
 
 h3 {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #444;
+  margin: 0 0 8px; 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: #5f6368;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; /* 增加一点设计感 */
 }
 
-/* ===== 顶部控制区 ===== */
-#controls {
+/* --- 1. 控制栏 (Space Folding) --- */
+#controls, #historyControls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-bottom: 1px solid #eee;
+  gap: 6px; 
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
   background: #fff;
-  position: sticky;
-  top: 0;
   z-index: 10;
+  flex-shrink: 0;
+  height: 56px; 
+  box-sizing: border-box;
 }
 
-#bulkActions,
-#sortTabs,
-#searchTabs {
-  font-size: 13px;
-  padding: 5px 8px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #fafafa;
-  transition: all 0.2s;
+#historyControls {
+  display: none; /* 默认隐藏 */
 }
 
-#bulkActions:hover,
-#sortTabs:hover,
-#searchTabs:hover {
-  border-color: #bbb;
-  background: #fff;
-}
-
-#searchTabs {
-  flex: 1;
-}
-
-#openOptions {
-  font-size: 16px;
-  line-height: 1;
-  border: none;
-  background: transparent;
-  padding: 6px;
+/* 搜索框：默认折叠为图标 */
+#tabSearch, #historySearch {
+  flex: 0 0 34px; 
+  width: 34px; height: 34px; 
+  padding: 0; 
+  border: 1px solid transparent; 
+  border-radius: 50%; 
+  background-color: transparent; 
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='%235f6368' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
   cursor: pointer;
-  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#openOptions:hover {
-  background: #eee;
+#tabSearch:hover, #historySearch:hover { background-color: #f1f3f4; }
+
+/* 搜索展开状态 */
+#tabSearch:focus, #historySearch:focus {
+  flex: 1 1 auto; /* 改为 auto，允许被压缩 */
+  width: auto;
+  min-width: 120px; /* 给个最小宽度 */
+  border-color: #4285f4;
+  background-color: #fff;
+  padding-left: 36px;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.15);
+  cursor: text;
 }
 
-/* ===== 分类标签栏 ===== */
+/* 隐藏其他控件 */
+#controls:has(#tabSearch:focus) #bulkActions,
+#controls:has(#tabSearch:focus) #sortTabs,
+#controls:has(#tabSearch:focus) #openOptions {
+  width: 0; min-width: 0; padding: 0; border: 0; opacity: 0; margin: 0; pointer-events: none;
+}
+
+#historyControls:has(#historySearch:focus) .close-history-btn {
+  display: none;
+}
+
+/* 下拉菜单 */
+#bulkActions, #sortTabs {
+  flex: 1 1 auto; 
+  width: auto; min-width: 0; 
+  height: 34px;
+  padding: 0 24px 0 8px; 
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #3c4043;
+  font-size: 12px; 
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%235f6368' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  appearance: none;
+  cursor: pointer;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+}
+#bulkActions:hover, #sortTabs:hover { background-color: #f8f9fa; border-color: #bdc1c6; }
+
+#openOptions, .close-history-btn {
+  flex: 0 0 34px; height: 34px;
+  border: none; background: transparent;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #5f6368;
+  transition: background 0.2s;
+}
+#openOptions:hover, .close-history-btn:hover { background: #f1f3f4; color: #202124; }
+
+/* --- 2. 标签栏 --- */
 #tabBar {
   display: flex;
-  gap: 6px;
-  padding: 8px 10px;
+  padding: 0 12px;
   border-bottom: 1px solid #eee;
   background: #fff;
   overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none; 
 }
+#tabBar::-webkit-scrollbar { display: none; }
 
 #tabBar button {
-  padding: 5px 12px;
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  background: #fafafa;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s;
-  font-size: 13px;
+  padding: 12px 14px;
+  border: none; background: transparent;
+  color: #5f6368; font-size: 13px; font-weight: 500;
+  cursor: pointer; position: relative; white-space: nowrap;
+  transition: color 0.2s;
 }
-
-#tabBar button:hover {
-  background: #f0f0f0;
+#tabBar button::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 20px; height: 3px; background: #4285f4;
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%) scaleY(0);
+  transition: transform 0.2s;
 }
+#tabBar button.active { color: #1967d2; font-weight: 600; }
+#tabBar button.active::after { transform: translateX(-50%) scaleY(1); }
 
-#tabBar button.active {
-  background: #4285f4;
-  border-color: #4285f4;
-  color: #fff;
-}
-
-/* ===== 标签列表 ===== */
-#tabList {
-  padding: 10px;
-}
-
-.tab-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  margin-bottom: 6px;
+/* --- 3. 列表区域 --- */
+#tabList, #sessionList {
+  flex: 1;
+  overflow-y: auto;
+  /* [Visual Fix] 移除多余的 padding，让列表更贴合 */
+  padding: 8px 0; 
   background: #fff;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  transition: background 0.2s, box-shadow 0.2s;
+  scrollbar-gutter: stable;
+}
+
+/* 滚动条 */
+#tabList::-webkit-scrollbar, #sessionList::-webkit-scrollbar { width: 6px; }
+#tabList::-webkit-scrollbar-thumb, #sessionList::-webkit-scrollbar-thumb { 
+  background-color: #dadce0; border-radius: 3px; 
+}
+
+/* --- 4. Tab 列表项 (浮岛) --- */
+.tab-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px;
+  margin: 4px 8px;
+  border-radius: 8px;
+  background: #fff;
+  /* 默认无边框阴影，保持干净 */
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+  width: auto; /* 自适应 */
 }
 
 .tab-item:hover {
-  background: #f5f9ff;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  background: #f8f9fa;
+  /* 仅在悬浮时显示轻微阴影，避免重 */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 
-.favicon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
+.tab-item.active {
+  background: #e8f0fe; /* 经典的 Google 选中态背景 */
+  color: #1967d2;
 }
+.tab-item.active .title { font-weight: 600; color: #1967d2; }
 
-.title {
-  flex: 1;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+/* --- 5. 会话列表 (去框化 - 极简清单流) --- */
+/* [FIX] 移除所有边框和阴影，改用分割线 */
 
-.pin {
-  font-size: 13px;
-  color: #999;
-}
-
-.close-btn {
-  border: none;
-  background: transparent;
-  font-size: 14px;
-  color: #888;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 4px;
-  line-height: 1;
-}
-
-.close-btn:hover {
-  background: #eee;
-  color: #333;
-}
-
-/* ===== 会话管理 ===== */
 #sessionControls {
-  padding: 12px;
   border-top: 1px solid #eee;
   background: #fff;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+#sessionHeader {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #f1f3f4;
+}
+#sessionHeader:hover { background: #f8f9fa; }
+
+#sessionList {
+  padding: 0; /* 移除内边距，让列表撑满 */
+  background: #fff;
+}
+
+/* 会话项：紧凑的清单样式 */
+#sessionList > div {
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  padding: 8px 16px; /* 紧凑的内边距 */
+  border-bottom: 1px solid #f1f3f4; /* 极细分割线 */
+  cursor: pointer;
+  transition: background 0.2s;
+  gap: 12px;
+}
+
+/* 悬浮时仅改变背景色，不浮起，不加阴影 -> 消除“框”感 */
+#sessionList > div:hover {
+  background: #f8f9fa;
+}
+
+/* 会话信息布局 */
+.session-info {
+  display: flex; 
+  flex-direction: column; 
+  gap: 2px; /* 极小的行间距 */
+  flex: 1; 
+  min-width: 0;
+}
+
+.session-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #202124;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.session-meta {
+  font-size: 11px; /* 缩小字体 */
+  color: #70757a;
+  display: flex; 
+  align-items: center;
+  gap: 6px;
+}
+
+/* 小圆点分隔符 */
+.meta-dot {
+  width: 2px; height: 2px; background: #9aa0a6; border-radius: 50%;
+}
+
+/* 删除按钮 */
+#sessionList button.delete-btn {
+  width: 24px; height: 24px;
+  border: none; background: transparent;
+  color: #9aa0a6;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0; /* 默认隐藏 */
+  transition: all 0.2s;
+}
+#sessionList > div:hover button.delete-btn { opacity: 1; }
+#sessionList button.delete-btn:hover { background: #fce8e6; color: #d93025; }
+
+/* --- 6. 历史记录视图样式 --- */
+.history-group {
+  padding: 8px 16px;
+  margin-top: 8px;
+}
+.history-group-title {
+  font-size: 12px; font-weight: 600; color: #5f6368;
+  margin-bottom: 6px;
+  display: flex; justify-content: space-between;
+}
+.history-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.history-item:hover .title { color: #1967d2; text-decoration: underline; }
+.history-item .time { font-size: 11px; color: #9aa0a6; margin-left: auto; }
+
+/* --- 7. 智能建议 & 保存按钮 --- */
+#suggestionCardContainer { padding: 0; } /* 由内容撑开 */
+.suggestion-card {
+  margin: 12px 16px;
+  background: #e6f4ea; /* 极淡的绿 */
+  border: 1px solid #ceead6;
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px;
+}
+.suggestion-card button {
+  border: 1px solid #1e8e3e; background: #fff; color: #1e8e3e;
+  padding: 2px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;
 }
 
 #saveSession {
-  margin-bottom: 8px;
+  border: none; background: #1a73e8; color: #fff;
+  padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: background 0.2s;
+}
+#saveSession:hover { background: #1557b0; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #323232; color: #fff;
+  padding: 10px 18px; border-radius: 24px;
   font-size: 13px;
-  padding: 5px 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #fafafa;
-  cursor: pointer;
-}
-
-#saveSession:hover {
-  background: #f0f0f0;
-}
-
-#sessionList div {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  z-index: 10000;
+  white-space: nowrap;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 4px 0;
+  gap: 12px;
+  padding-right: 12px;
+  animation: toastUp 0.3s cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+.toast-action {
+  background: transparent;
+  border: none;
+  color: #8ab4f8; /* Google Blue Light */
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin: -4px 0; /* 修正垂直对齐 */
+  border-radius: 4px;
   font-size: 13px;
+  text-transform: uppercase;
+}
+.toast-action:hover {
+  background: rgba(255,255,255,0.1);
+}
+/* --- [FIX 2] 添加右键菜单样式 (原代码缺失) --- */
+#contextMenu {
+  display: none;
+  position: fixed; /* 必须是 fixed */
+  z-index: 9999;   /* 最高层级 */
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  min-width: 160px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #3c4043;
+  animation: menuFadeIn 0.1s ease-out;
 }
 
-#sessionList div span {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
+#contextMenu.visible {
+  display: block;
+}
+
+#contextMenu > div {
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
   white-space: nowrap;
 }
 
-#sessionList button {
-  font-size: 12px;
-  padding: 2px 6px;
-  margin-left: 6px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: #fff;
-  cursor: pointer;
+#contextMenu > div:hover {
+  background-color: #f1f3f4;
+  color: #1a73e8;
 }
 
-#sessionList button:hover {
-  background: #eee;
+#contextMenu .separator {
+  height: 1px;
+  background: #f1f3f4;
+  margin: 4px 0;
+  padding: 0;
+  cursor: default;
+}
+
+#contextMenu .disabled {
+  color: #bdc1c6;
+  cursor: not-allowed;
+}
+#contextMenu .disabled:hover {
+  background-color: transparent;
+  color: #bdc1c6;
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- [FIX 4] 受保护标签的视觉提示 --- */
+.tab-item.protected-tab {
+  border-left: 3px solid #34a853; /* 绿色左边框表示保护 */
+  background: #f6fcf7;
+}
+.tab-item.protected-tab .favicon {
+  opacity: 0.8; /* 轻微区分 */
+}
+
+@keyframes toastUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* 元素通用 */
+.favicon { width: 16px; height: 16px; border-radius: 2px; }
+.title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.close-btn { 
+  border: none; background: transparent; color: #999; 
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; 
+}
+.tab-item:hover .close-btn { opacity: 1; }
+.close-btn:hover { background: #eee; color: #333; }
+
+
+/* ==========================================================================
+   [NEW] 模态框样式 (修复创建规则弹窗不显示的问题)
+   ========================================================================== */
+#modalBackdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000; /* 必须高于右键菜单 */
+  display: none; /* JS 控制 flex/none */
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+#addRuleModal {
+  background: #fff;
+  width: 300px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  animation: modalPop 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+#addRuleModal h3 {
+  margin-top: 0;
+  color: #202124;
+}
+
+#ruleCategoryList {
+  margin: 16px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ruleCategoryList label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#ruleCategoryList label:hover {
+  background: #f1f3f4;
+}
+
+#ruleModalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#ruleCancel {
+  background: transparent;
+  color: #5f6368;
+}
+
+#ruleSave {
+  background: #1a73e8;
+  color: white;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
